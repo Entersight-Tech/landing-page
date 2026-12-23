@@ -9,25 +9,24 @@
 export const COMPANY = {
   brand: "Entersight",
   /** Tên doanh nghiệp đầy đủ, đúng như trên giấy đăng ký. */
-  // 23/12/2026: from masothue.com + doanhnghiep.biz (third-party sites, not yet checked against the national
-  // registration portal). Owner still has to confirm the issue date against the certificate and send the issuing
-  // office. Leave a field empty rather than guess.
+  // 23/12/2026: from the registration certificate, sent by the owner. The certificate also lists a phone number;
+  // the owner chose not to show it. Leave a field empty rather than guess.
   legalName: "CÔNG TY TNHH ENTERSIGHT",
   /** Mã số doanh nghiệp (mã số thuế). */
   taxCode: "0319824428",
   /** Ngày cấp và nơi cấp mã số doanh nghiệp, ví dụ "cấp lần đầu ngày … tại …". */
-  taxCodeIssued: "cấp lần đầu ngày 08/12/2026", // nơi cấp: chưa có
+  taxCodeIssued: "cấp lần đầu ngày 08/12/2026",
   /** Địa chỉ trụ sở chính. */
-  address: "59/48A đường số 8, Phường Thủ Đức, Thành phố Hồ Chí Minh",
-  /** Nơi cấp, đúng như trên giấy chứng nhận. Chưa có: để trống, không đoán. */
-  issuedBy: "",
+  address: "59/48A đường số 8, Phường Thủ Đức, Thành phố Hồ Chí Minh, Việt Nam",
+  /** Nơi cấp, đúng như trên giấy chứng nhận. */
+  issuedBy: "Phòng Đăng ký Kinh doanh, Sở Tài chính Thành phố Hồ Chí Minh",
   /**
    * Người đại diện theo pháp luật (NĐ 248/2026 Điều 4 khoản 1). Owner 23/12/2026: shown only on
    * /thong-tin-doanh-nghiep, which every footer links to (NĐ 248 Điều 17 khoản 1 điểm a), not in the footers.
    */
   representative: "Lê Phước Thành",
-  /** Chức danh người đại diện. Chưa có. */
-  representativeTitle: "",
+  /** Chức danh người đại diện. */
+  representativeTitle: "Giám đốc",
   // Owner 23/12/2026: email is the only contact channel (no phone, no Zalo). Keep it that way.
   /** The one public contact address, used everywhere on the site and in JSON-LD. */
   email: "info@entersight.vn",

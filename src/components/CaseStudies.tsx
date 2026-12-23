@@ -63,7 +63,7 @@ const cases: CaseStudy[] = [
       "Ảnh nằm rải rác, khó tìm lại.",
     ],
     solutions: [
-      "Dựng MUSE Studio: thử đồ ảo (virtual try-on), tạo bối cảnh từ mô tả và chỉnh chi tiết kỹ.",
+      "Dựng MUSE Studio (nay là Emage AI): thử đồ ảo (virtual try-on), tạo bối cảnh từ mô tả và chỉnh chi tiết kỹ.",
     ],
     results: [
       "Tốc độ ra nội dung tăng 5 lần",

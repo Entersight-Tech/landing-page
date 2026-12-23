@@ -43,7 +43,9 @@ Story: problem → what we do → proof → how we work → contact.
 3. `Problem` — four pain points as owners say them, each with the fix
 4. `Solutions` (light) — four services, each linking to a case
    (`#case-<id>` opens that row), then the three products (ETStar, EnterLMS,
-   MUSE Studio) at `#products`
+   Emage AI, formerly MUSE Studio) at `#products`. The Emage AI card and the
+   footer link go straight to https://emageai.studio (normal followed links);
+   name, URL and one-line description live in `EMAGE` (`src/lib/company.ts`)
 5. `CaseStudies` — project rows with their key result; one opens to
    problem/solution/result, pointer-following preview on desktop
 6. `Work` — LauLau Creative: a grid of covers linking to `/work/<slug>`
@@ -89,7 +91,8 @@ Assets exported from Figma are in `public/figma/`.
 
 ## Fashion Studio product page
 `/fashion-studio` (`src/app/fashion-studio/`) is a standalone light page for the
-AI Fashion Studio product, styled after an Awesomic-like zinc system (tokens
+AI Fashion Studio product, Emage AI (named MUSE Studio until 16/11/2026; its
+own site is https://emageai.studio, linked from the hero and the footer), styled after an Awesomic-like zinc system (tokens
 scoped to `.page` in `fashion-studio.module.css`; Be Vietnam Pro as the single
 font since DM Sans has no Vietnamese subset). Numbers come from the KYE Agency
 usage report (audit log, 11 Apr – 14 Oct 2026); screenshots and photos are in
@@ -148,3 +151,9 @@ to `/api/lead` prefixed `[EnterLMS]`.
   layered over the plugin's `defaults.json`. Run:
   `node .claude/skills/entersight-audit/scripts/audit.mjs --base http://localhost:3000` against a
   production build. Working files go to `.entersight-audit/` (git-ignored).
+
+## Legal block in the footer
+`COMPANY` in `src/lib/company.ts` holds the business details (legal name, tax
+code, address…). They are empty on purpose: fill them only from the company's
+registration certificate. The home footer shows the block once `legalName` is
+set and skips empty fields.

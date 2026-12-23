@@ -5,6 +5,7 @@ import Asterisk from "@/components/Asterisk";
 import ScrollReveal from "@/components/ScrollReveal";
 import DemoForm from "./DemoForm";
 import { CloneMock, StudioMock, VideoMock } from "./Mocks";
+import { EMAGE } from "@/lib/company";
 import { PRODUCT, faqs, imageModes, kyeStats, lookbooks, quality, scriptRoles, workspace } from "./data";
 import styles from "./fashion-studio.module.css";
 import logo from "../../../public/figma/logo-reverse.png";
@@ -39,7 +40,7 @@ const real = {
 
 const title = `${PRODUCT}: ảnh & video thời trang bằng AI | Entersight`;
 const description =
-  "MUSE Studio: lên model, try-on, đổi pose, video affiliate có kịch bản và clone video từ clip mẫu, trong một khung chat tiếng Việt. Đang vận hành cùng KYE Agency.";
+  "Emage AI (trước đây là MUSE Studio), phòng chụp AI cho thời trang dành cho người Việt: lên model, try-on, đổi pose, video affiliate có kịch bản và clone video từ clip mẫu, trong một khung chat tiếng Việt. Đang vận hành cùng KYE Agency.";
 
 export const metadata: Metadata = {
   title,
@@ -61,11 +62,13 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: PRODUCT,
+  alternateName: EMAGE.formerName,
   applicationCategory: "DesignApplication",
   operatingSystem: "Web",
   inLanguage: "vi",
   description,
-  url: "https://www.entersight-tech.com/fashion-studio",
+  url: EMAGE.url,
+  mainEntityOfPage: "https://www.entersight-tech.com/fashion-studio",
   provider: {
     "@type": "Organization",
     name: "Entersight",
@@ -92,7 +95,7 @@ export default function FashionStudio() {
       <header className={styles.bar}>
         <a href="#top" className={styles.wordmark} aria-label={`${PRODUCT}, về đầu trang`}>
           <Asterisk className={styles.wordmarkStar} />
-          MUSE<span>Studio</span>
+          Emage<span>AI</span>
         </a>
         <Link href="/" className={styles.by} aria-label="Entersight, trang chủ">
           <span>bởi</span>
@@ -123,7 +126,8 @@ export default function FashionStudio() {
             </div>
             <div className={styles.heroCopy}>
               <p className={styles.lead}>
-                MUSE Studio là studio AI cho shop thời trang. Đính kèm ảnh sản phẩm, chọn việc cần làm, gửi. MUSE lên model, thử đồ, đổi pose, quay video affiliate có
+                Emage AI (trước đây là MUSE Studio) là phòng chụp AI cho thời trang dành cho người Việt. Đính kèm ảnh sản
+                phẩm, chọn việc cần làm, gửi. Emage AI lên model, thử đồ, đổi pose, quay video affiliate có
                 kịch bản và clone video từ clip mẫu. Mọi kết quả tự vào Thư viện, tìm lại bằng tiếng Việt.
               </p>
               <div className={styles.ctas}>
@@ -132,6 +136,9 @@ export default function FashionStudio() {
                 </a>
                 <a href="#image" className="btn">
                   Xem 7 chế độ ảnh
+                </a>
+                <a href={EMAGE.url} className="btn" target="_blank" rel="noopener">
+                  Mở Emage AI ↗
                 </a>
               </div>
             </div>
@@ -192,7 +199,7 @@ export default function FashionStudio() {
                 Ảnh của shop vào, <span className="lime">lookbook</span> ra
               </h2>
               <p className={styles.body}>
-                Hai lần chạy MUSE trên ảnh có sẵn của shop: ảnh đưa vào khung chat, rồi ảnh MUSE trả về. Không dựng
+                Hai lần chạy Emage AI trên ảnh có sẵn của shop: ảnh đưa vào khung chat, rồi ảnh Emage AI trả về. Không dựng
                 set, không thuê địa điểm.
               </p>
             </div>
@@ -220,7 +227,7 @@ export default function FashionStudio() {
                     <path d="M4 16h22M18 8l8 8-8 8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                   <div className={`reveal ${styles.lbOut}`}>
-                    <span className={styles.lbStep}>Kết quả MUSE</span>
+                    <span className={styles.lbStep}>Kết quả Emage AI</span>
                     <ul>
                       {lb.results.map((im) => (
                         <li key={im.key}>
@@ -246,7 +253,7 @@ export default function FashionStudio() {
                 Từ sản phẩm đến <span className="lime">video affiliate</span>
               </h2>
               <p className={styles.body}>
-                Nhập điểm bán của sản phẩm, MUSE viết kịch bản theo năm vai trò, mỗi scene là một chuyển động quay
+                Nhập điểm bán của sản phẩm, Emage AI viết kịch bản theo năm vai trò, mỗi scene là một chuyển động quay
                 được. Người mẫu nói thành tiếng, kể cả tiếng Việt. Scene nào yếu thì sinh lại đúng scene đó, rồi
                 ghép thành một video.
               </p>
@@ -271,7 +278,7 @@ export default function FashionStudio() {
             <div className={`reveal ${styles.intro}`}>
               <h2 className={styles.h2}>Clone video: ba ô, một nút bấm</h2>
               <p className={styles.body}>
-                Clip đang viral, người mẫu của brand, sản phẩm cần bán. MUSE chép lại chuyển động của clip mẫu lên
+                Clip đang viral, người mẫu của brand, sản phẩm cần bán. Emage AI chép lại chuyển động của clip mẫu lên
                 người mẫu đang mặc đồ của bạn. Clip dài được chia đoạn và quay song song; tắt trang rồi quay lại, video
                 đang chạy vẫn hiện trong lịch sử.
               </p>
@@ -346,7 +353,7 @@ export default function FashionStudio() {
                 Đang chạy ở KYE Agency từ 04/2026
               </h2>
               <p className={styles.body}>
-                MUSE dùng chung phần lõi với hệ thống của agency styling KYE: thư viện gắn thẻ AI, tìm kiếm tiếng
+                Emage AI dùng chung phần lõi với hệ thống của agency styling KYE: thư viện gắn thẻ AI, tìm kiếm tiếng
                 Việt, thử đồ ảo và photoshoot AI.
               </p>
               <ul className={styles.stats}>
@@ -391,7 +398,7 @@ export default function FashionStudio() {
                 Chạy thử trên <span className="lime">ảnh của shop bạn</span>
               </h2>
               <p className={styles.body}>
-                Để lại số điện thoại. Entersight gọi lại, setup MUSE Studio cho cửa hàng và chạy thử trên chính ảnh
+                Để lại số điện thoại. Entersight gọi lại, setup Emage AI cho cửa hàng và chạy thử trên chính ảnh
                 sản phẩm của bạn.
               </p>
             </div>
@@ -406,7 +413,10 @@ export default function FashionStudio() {
         </Link>
         <span>
           © {new Date().getFullYear()} Entersight ·{" "}
-          <a href="mailto:info@entersight-tech.com">info@entersight-tech.com</a>
+          <a href="mailto:info@entersight-tech.com">info@entersight-tech.com</a> ·{" "}
+          <a href={EMAGE.url}>
+            {EMAGE.name}: {EMAGE.line}
+          </a>
         </span>
       </footer>
     </div>

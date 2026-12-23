@@ -17,7 +17,7 @@ export default function DemoForm() {
     e.preventDefault();
     const fields = {
       ...Object.fromEntries(new FormData(e.currentTarget)),
-      message: "Liên hệ setup MUSE Studio cho cửa hàng",
+      message: "Liên hệ setup Emage AI cho cửa hàng",
     };
     const checked = validateLead(fields);
     if ("error" in checked) {
@@ -50,7 +50,7 @@ export default function DemoForm() {
   if (status === "sent") {
     return (
       <p className={styles.formDone} role="status">
-        Đã nhận thông tin. Entersight sẽ liên hệ để setup MUSE Studio cho cửa hàng của bạn.
+        Đã nhận thông tin. Entersight sẽ liên hệ để setup Emage AI cho cửa hàng của bạn.
       </p>
     );
   }

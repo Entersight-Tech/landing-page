@@ -77,6 +77,14 @@
   }
 }
 
+/* legal block (COMPANY in src/lib/company.ts): hidden until filled */
+.legal {
+  padding-top: 22px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--dim);
+}
+
 .base {
   display: flex;
   justify-content: space-between;

@@ -3,10 +3,10 @@
 import { useState, type FormEvent } from "react";
 import { LIMITS, validateLead } from "@/lib/lead";
 import styles from "./fashion-studio.module.css";
+import { COMPANY } from "@/lib/company";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-const HOTLINE = "0941233481";
 
 /** Setup request: same /api/lead pipeline as the home page contact form. */
 export default function DemoForm() {
@@ -80,7 +80,7 @@ export default function DemoForm() {
         <p className={styles.formError} role="alert">
           {error || (
             <>
-              Chưa gửi được. Gọi / Zalo <a href={`tel:${HOTLINE}`}>0941 233 481</a>.
+              Chưa gửi được. Gửi email tới <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.
             </>
           )}
         </p>

@@ -86,8 +86,8 @@ Assets exported from Figma are in `public/figma/`.
 
 ## Contact Information
 - **Facebook**: https://www.facebook.com/entersight
-- **Mail**: info@entersight-tech.com
-- **SĐT**: Lã Thị Kiều Oanh — Founder — 0941233481
+- **Mail**: info@entersight.vn (`COMPANY.email`). Owner 23/12/2026: email is the only public contact;
+  no phone number or Zalo anywhere on the site, and no legal representative's name.
 
 ## Fashion Studio product page
 `/fashion-studio` (`src/app/fashion-studio/`) is a standalone light page for the

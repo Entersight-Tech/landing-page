@@ -5,7 +5,7 @@ import Asterisk from "@/components/Asterisk";
 import ScrollReveal from "@/components/ScrollReveal";
 import DemoForm from "./DemoForm";
 import { CloneMock, StudioMock, VideoMock } from "./Mocks";
-import { EMAGE } from "@/lib/company";
+import { COMPANY, EMAGE } from "@/lib/company";
 import { PRODUCT, faqs, imageModes, kyeStats, lookbooks, quality, scriptRoles, workspace } from "./data";
 import styles from "./fashion-studio.module.css";
 import logo from "../../../public/figma/logo-reverse.png";
@@ -23,6 +23,7 @@ import mintInputBg from "../../../public/fashion-studio/real/mint-input-bg.webp"
 import mintResultFull from "../../../public/fashion-studio/real/mint-result-full.webp";
 import mintResultAngle from "../../../public/fashion-studio/real/mint-result-angle.webp";
 import mintResultDetail from "../../../public/fashion-studio/real/mint-result-detail.webp";
+import CompanyLegal from "@/components/CompanyLegal";
 
 /** Lookbook images by the keys used in data.ts. */
 const real = {
@@ -73,8 +74,7 @@ const jsonLd = {
     "@type": "Organization",
     name: "Entersight",
     url: "https://www.entersight-tech.com",
-    email: "info@entersight-tech.com",
-    telephone: "+84941233481",
+    email: COMPANY.email,
   },
 };
 
@@ -413,11 +413,12 @@ export default function FashionStudio() {
         </Link>
         <span>
           © {new Date().getFullYear()} Entersight ·{" "}
-          <a href="mailto:info@entersight-tech.com">info@entersight-tech.com</a> ·{" "}
+          <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> ·{" "}
           <a href={EMAGE.url}>
             {EMAGE.name}: {EMAGE.line}
           </a>
         </span>
+        <CompanyLegal />
       </footer>
     </div>
   );

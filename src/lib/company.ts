@@ -9,17 +9,20 @@
 export const COMPANY = {
   brand: "Entersight",
   /** Tên doanh nghiệp đầy đủ, đúng như trên giấy đăng ký. */
-  legalName: "",
+  // 23/12/2026: from masothue.com + doanhnghiep.biz (third-party sites, not yet checked against the national
+  // registration portal). Owner still has to confirm the issue date against the certificate and send the issuing
+  // office. Leave a field empty rather than guess.
+  legalName: "CÔNG TY TNHH ENTERSIGHT",
   /** Mã số doanh nghiệp (mã số thuế). */
-  taxCode: "",
+  taxCode: "0319824428",
   /** Ngày cấp và nơi cấp mã số doanh nghiệp, ví dụ "cấp lần đầu ngày … tại …". */
-  taxCodeIssued: "",
+  taxCodeIssued: "cấp lần đầu ngày 08/12/2026", // nơi cấp: chưa có
   /** Địa chỉ trụ sở chính. */
-  address: "",
-  /** Người đại diện theo pháp luật (để trống nếu không muốn hiện). */
-  representative: "",
-  email: "info@entersight-tech.com",
-  phone: "0941 233 481",
+  address: "59/48A đường số 8, Phường Thủ Đức, Thành phố Hồ Chí Minh",
+  // Owner 23/12/2026: the legal representative's name is not shown on the site, and
+  // email is the only contact channel (no phone, no Zalo). Keep it that way.
+  /** The one public contact address, used everywhere on the site and in JSON-LD. */
+  email: "info@entersight.vn",
 };
 
 /** Emage AI: the fashion photo studio, named MUSE Studio until 16/11/2026. */

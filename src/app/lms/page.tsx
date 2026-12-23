@@ -11,6 +11,8 @@ import { PRODUCT, facts, faqs, features, fitFor, managerPoints, personas, princi
 import styles from "./lms.module.css";
 import entersight from "../../../public/figma/logo-full.png";
 import logo from "../../../public/lms/enterlms-logo.svg";
+import CompanyLegal from "@/components/CompanyLegal";
+import { COMPANY } from "@/lib/company";
 
 const title = `${PRODUCT} — Sale mới vững tay trước khi gặp khách | Entersight`;
 const description =
@@ -41,8 +43,7 @@ const jsonLd = {
     "@type": "Organization",
     name: "Entersight",
     url: "https://www.entersight-tech.com",
-    email: "info@entersight-tech.com",
-    telephone: "+84941233481",
+    email: COMPANY.email,
   },
 };
 
@@ -294,7 +295,7 @@ export default function LmsPage() {
                 ))}
               </ul>
               <p className={styles.sub}>
-                Hoặc gọi / Zalo <a href="tel:0941233481">0941 233 481</a>.
+                Hoặc gửi email <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.
               </p>
             </div>
             <div data-reveal style={d(1)}>
@@ -309,8 +310,9 @@ export default function LmsPage() {
           <span>
             © {new Date().getFullYear()} {PRODUCT} · một sản phẩm của Entersight
           </span>
-          <a href="mailto:info@entersight-tech.com">info@entersight-tech.com</a>
+          <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
           <Link href="/#solutions">← Sản phẩm và dịch vụ khác của Entersight</Link>
+          <CompanyLegal />
         </div>
       </footer>
 

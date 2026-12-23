@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./work.module.css";
 import logo from "../../../public/figma/logo-mono-reverse.png";
+import CompanyLegal from "@/components/CompanyLegal";
 
 /** Top bar shared by the /work pages: back to the landing page or the index. */
 export function WorkBar() {
@@ -27,6 +28,7 @@ export function WorkFoot() {
     <footer className={`container ${styles.foot}`}>
       <span>© {new Date().getFullYear()} Entersight · LauLau Creative</span>
       <Link href="/">entersight-tech.com</Link>
+      <CompanyLegal />
     </footer>
   );
 }

@@ -2,6 +2,7 @@ import Contact from "./Contact";
 import styles from "./Outro.module.css";
 import Asterisk from "./Asterisk";
 import { COMPANY, EMAGE } from "@/lib/company";
+import CompanyLegal from "./CompanyLegal";
 
 const sitemap = [
   { label: "Dịch vụ", href: "#solutions" },
@@ -17,20 +18,9 @@ const products = [
   { label: EMAGE.name, href: EMAGE.url, title: `${EMAGE.name}: ${EMAGE.line}`, external: true },
 ];
 
-/** Legal lines from COMPANY; empty fields are skipped, nothing shows until legalName is set. */
-const legal = COMPANY.legalName
-  ? [
-      COMPANY.legalName,
-      COMPANY.taxCode && `Mã số doanh nghiệp: ${COMPANY.taxCode}${COMPANY.taxCodeIssued ? `, ${COMPANY.taxCodeIssued}` : ""}`,
-      COMPANY.address && `Địa chỉ: ${COMPANY.address}`,
-      COMPANY.representative && `Người đại diện: ${COMPANY.representative}`,
-    ].filter(Boolean)
-  : [];
-
 const connect = [
-  { label: "Email", href: "mailto:info@entersight-tech.com" },
+  { label: "Email", href: `mailto:${COMPANY.email}` },
   { label: "Facebook", href: "https://www.facebook.com/entersight", external: true },
-  { label: "Zalo", href: "https://zalo.me/0941233481", external: true },
 ];
 
 export default function Outro() {
@@ -94,17 +84,11 @@ export default function Outro() {
           <span>sight</span>
         </div>
 
-        {legal.length > 0 && (
-          <div className={`container ${styles.legal}`}>
-            {legal.map((line) => (
-              <p key={line}>{line}</p>
-            ))}
-          </div>
-        )}
+        <CompanyLegal className={`container ${styles.legal}`} />
 
         <div className={`container ${styles.base}`}>
           <span>© {new Date().getFullYear()} Entersight. All rights reserved.</span>
-          <span>info@entersight-tech.com</span>
+          <span>{COMPANY.email}</span>
         </div>
       </footer>
     </>

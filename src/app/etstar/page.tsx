@@ -22,6 +22,8 @@ import logo from "../../../public/figma/logo-full.png";
 import mapShot from "../../../public/etstar/map.webp";
 import phoneShot from "../../../public/etstar/phone.webp";
 import qrShot from "../../../public/etstar/qr.webp";
+import CompanyLegal from "@/components/CompanyLegal";
+import { COMPANY } from "@/lib/company";
 
 // ETStar has its own billboard look (white canvas, giant Work Sans 900
 // words in lime / lavender, purple outlines), scoped to this route.
@@ -61,8 +63,7 @@ const jsonLd = {
     "@type": "Organization",
     name: "Entersight",
     url: "https://www.entersight-tech.com",
-    email: "info@entersight-tech.com",
-    telephone: "+84941233481",
+    email: COMPANY.email,
   },
 };
 
@@ -404,8 +405,7 @@ export default function ETStarPage() {
                 Chưa cần cam kết.
               </p>
               <p className={styles.fine}>
-                Hoặc nhắn Zalo <a href="https://zalo.me/0941233481">0941 233 481</a> ·{" "}
-                <a href="mailto:info@entersight-tech.com">info@entersight-tech.com</a>
+                Hoặc gửi email <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
               </p>
             </div>
             <div data-reveal style={d(1)}>
@@ -419,6 +419,7 @@ export default function ETStarPage() {
         <div className={`${styles.wrap} ${styles.footIn}`}>
         <span>© {new Date().getFullYear()} Entersight · ETStar</span>
         <Link href="/#solutions">← Sản phẩm và dịch vụ khác của Entersight</Link>
+        <CompanyLegal />
         </div>
       </footer>
       <Motion />

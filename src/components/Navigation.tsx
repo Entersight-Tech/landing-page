@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import styles from "./Navigation.module.css";
 import logo from "../../public/figma/logo-mono-reverse.png";
+import { COMPANY } from "@/lib/company";
 
 const links = [
   { label: "Dịch vụ", href: "#solutions" },
@@ -78,11 +79,8 @@ export default function Navigation() {
           ))}
         </nav>
         <p className={styles.sheetFoot}>
-          <a href="mailto:info@entersight-tech.com" tabIndex={open ? 0 : -1}>
-            info@entersight-tech.com
-          </a>
-          <a href="https://zalo.me/0941233481" tabIndex={open ? 0 : -1}>
-            Zalo 0941 233 481
+          <a href={`mailto:${COMPANY.email}`} tabIndex={open ? 0 : -1}>
+            {COMPANY.email}
           </a>
         </p>
       </div>

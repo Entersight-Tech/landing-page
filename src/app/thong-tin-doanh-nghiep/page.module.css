@@ -1,0 +1,58 @@
+/* /thong-tin-doanh-nghiep: a plain label/value list on the /work page shell. */
+.main {
+  max-width: 760px;
+  padding-top: 48px;
+  padding-bottom: 72px;
+}
+
+.title {
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.1;
+  margin: 0 0 16px;
+}
+
+.lead {
+  margin: 0 0 32px;
+  line-height: 1.6;
+}
+
+.lead a,
+.list a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.list {
+  margin: 0;
+  border-top: 1px solid currentColor;
+}
+
+.list > div {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) 2fr;
+  gap: 8px 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.list dt {
+  opacity: 0.7;
+}
+
+.list dd {
+  margin: 0;
+}
+
+.note {
+  margin: 32px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+@media (max-width: 640px) {
+  .list > div {
+    grid-template-columns: 1fr;
+  }
+}

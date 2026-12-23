@@ -3,10 +3,10 @@
 import { useState, type FormEvent } from "react";
 import { LIMITS, validateLead } from "@/lib/lead";
 import styles from "./etstar.module.css";
+import { COMPANY } from "@/lib/company";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-const HOTLINE = "0941233481";
 
 /** Free Maps check-up request; goes to the same /api/lead sheet, tagged ETStar. */
 export default function LeadForm() {
@@ -88,8 +88,8 @@ export default function LeadForm() {
 
       {status === "error" && (
         <p className={styles.error} role="alert">
-          {error || "Chưa gửi được yêu cầu. Bạn vui lòng thử lại, hoặc nhắn Zalo "}
-          {!error && <a href={`https://zalo.me/${HOTLINE}`}>0941 233 481</a>}
+          {error || "Chưa gửi được yêu cầu. Bạn vui lòng thử lại, hoặc gửi email tới "}
+          {!error && <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>}
           {!error && "."}
         </p>
       )}

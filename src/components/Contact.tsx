@@ -3,10 +3,10 @@
 import { useState, type FormEvent } from "react";
 import styles from "./Contact.module.css";
 import { LIMITS, validateLead } from "@/lib/lead";
+import { COMPANY } from "@/lib/company";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-const HOTLINE = "0941233481";
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
@@ -58,11 +58,7 @@ export default function Contact() {
           <ul className={`${styles.direct} reveal`}>
             <li>
               <span>Email</span>
-              <a href="mailto:info@entersight-tech.com">info@entersight-tech.com</a>
-            </li>
-            <li>
-              <span>Zalo / Hotline · Kiều Oanh, founder</span>
-              <a href={`https://zalo.me/${HOTLINE}`}>0941 233 481</a>
+              <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
             </li>
           </ul>
         </div>
@@ -75,7 +71,7 @@ export default function Contact() {
           {status === "sent" ? (
             <p className={styles.thanks} role="status">
               Đã nhận. Chúng tôi sẽ gọi lại theo số bạn để lại. Cần gấp thì
-              nhắn Zalo 0941 233 481.
+              gửi email {COMPANY.email}.
             </p>
           ) : (
             <form className={styles.form} onSubmit={onSubmit} noValidate>
@@ -133,10 +129,8 @@ export default function Contact() {
               {status === "error" && (
                 <p className={styles.error} role="alert">
                   {error ||
-                    "Chưa gửi được yêu cầu. Bạn vui lòng thử lại, hoặc gọi / nhắn Zalo "}
-                  {!error && (
-                    <a href={`https://zalo.me/${HOTLINE}`}>{HOTLINE.replace(/(\d{4})(\d{3})(\d{3})/, "$1 $2 $3")}</a>
-                  )}
+                    "Chưa gửi được yêu cầu. Bạn vui lòng thử lại, hoặc gửi email tới "}
+                  {!error && <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>}
                   {!error && "."}
                 </p>
               )}

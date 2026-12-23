@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import styles from "./Solutions.module.css";
 import lmsImg from "../app/lms/opengraph-image.jpg";
 import etstarImg from "../app/etstar/opengraph-image.jpg";
+import { EMAGE } from "@/lib/company";
 
 type Service = { name: string; what: string; example: { label: string; href: string } };
 
@@ -28,7 +29,15 @@ const services: Service[] = [
   },
 ];
 
-type Product = { name: string; line: string; href: string; image: StaticImageData | string; position?: string };
+type Product = {
+  name: string;
+  line: string;
+  href: string;
+  image: StaticImageData | string;
+  position?: string;
+  /** Opens the product's own site in a new tab. */
+  external?: boolean;
+};
 
 const products: Product[] = [
   {
@@ -46,9 +55,10 @@ const products: Product[] = [
     position: "left center",
   },
   {
-    name: "MUSE Studio",
-    line: "Lên model, try-on, đổi pose và video thời trang trong một khung chat tiếng Việt.",
-    href: "/fashion-studio",
+    name: EMAGE.name,
+    line: `Trước đây là ${EMAGE.formerName}. Phòng chụp AI cho thời trang dành cho người Việt: lên model, try-on, đổi pose và video trong một khung chat tiếng Việt.`,
+    href: EMAGE.url,
+    external: true,
     image: "/fashion-studio/look-knit.webp",
   },
 ];
@@ -89,7 +99,11 @@ export default function Solutions() {
         <ul className={styles.products}>
           {products.map((p, i) => (
             <li key={p.name} className="reveal" style={{ "--d": `${i * 0.08}s` } as React.CSSProperties}>
-              <a href={p.href} className={styles.product}>
+              <a
+                href={p.href}
+                className={styles.product}
+                {...(p.external ? { target: "_blank", rel: "noopener" } : {})}
+              >
                 <span className={styles.media}>
                   <Image
                     src={p.image}

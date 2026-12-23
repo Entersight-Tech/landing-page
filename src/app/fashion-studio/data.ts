@@ -1,8 +1,8 @@
-// Copy for the MUSE Studio page. Every capability here maps to code in
+// Copy for the Emage AI page (named MUSE Studio until 16/11/2026). Every capability here maps to code in
 // Entersight-Tech/fashion-ai (modes.ts, CloneStudio.tsx, script-generator.ts,
 // input-gate.ts, qc.ts); numbers are real limits from that code, not targets.
 
-export const PRODUCT = "MUSE Studio";
+export const PRODUCT = "Emage AI";
 
 /** lib/engines/modes.ts — the 7 image modes, in chip order. */
 export const imageModes = [
@@ -64,8 +64,8 @@ export const kyeStats = [
 
 export const faqs = [
   {
-    q: "MUSE Studio khác gì công cụ AI tạo ảnh phổ thông?",
-    a: "MUSE làm việc trên ảnh sản phẩm thật của bạn: giữ đúng form, chất liệu, hoạ tiết, và giữ cùng một người mẫu qua mọi bộ ảnh. Kết quả tự vào Thư viện, tìm lại được bằng tiếng Việt.",
+    q: "Emage AI khác gì công cụ AI tạo ảnh phổ thông?",
+    a: "Emage AI làm việc trên ảnh sản phẩm thật của bạn: giữ đúng form, chất liệu, hoạ tiết, và giữ cùng một người mẫu qua mọi bộ ảnh. Kết quả tự vào Thư viện, tìm lại được bằng tiếng Việt.",
   },
   {
     q: "Tôi cần chuẩn bị gì để bắt đầu?",
@@ -76,8 +76,8 @@ export const faqs = [
     a: "Trả theo output: một credit xấp xỉ một ảnh 2K. Số credit (với video, cả thời gian ước tính) hiện trước khi bạn bấm Gửi. Entersight đề xuất gói theo số ảnh, video brand thật sự làm.",
   },
   {
-    q: "Bắt đầu dùng MUSE thế nào?",
-    a: "Để lại thông tin, Entersight liên hệ để setup MUSE Studio cho cửa hàng của bạn: nạp ảnh sản phẩm vào Thư viện, tạo người mẫu riêng của brand và hướng dẫn đội của bạn trong buổi đầu.",
+    q: "Bắt đầu dùng Emage AI thế nào?",
+    a: "Để lại thông tin, Entersight liên hệ để setup Emage AI cho cửa hàng của bạn: nạp ảnh sản phẩm vào Thư viện, tạo người mẫu riêng của brand và hướng dẫn đội của bạn trong buổi đầu.",
   },
 ];
 
@@ -86,14 +86,14 @@ export const faqs = [
 export const lookbooks = [
   {
     title: "Một bộ suit. Bối cảnh mới.",
-    text: "Ảnh studio nền xám của shop thành lookbook trên nền đá, không cần dựng set. Người mẫu là gương mặt cố định đã lưu trong MUSE.",
+    text: "Ảnh studio nền xám của shop thành lookbook trên nền đá, không cần dựng set. Người mẫu là gương mặt cố định đã lưu trong Emage AI.",
     inputs: [
       { key: "suit-input-outfit", label: "Trang phục", alt: "Ảnh shop: người mẫu mặc suit trắng trong studio nền xám" },
       { key: "suit-input-bg", label: "Phông nền", alt: "Ảnh phông nền: vách đá vôi có nắng chiếu" },
     ],
     results: [
-      { key: "suit-result-close", label: "Cận", alt: "Kết quả MUSE: người mẫu mặc suit trắng, khung cận, trước vách đá" },
-      { key: "suit-result-full", label: "Toàn thân", alt: "Kết quả MUSE: người mẫu mặc suit trắng, toàn thân, trên nền đá" },
+      { key: "suit-result-close", label: "Cận", alt: "Kết quả Emage AI: người mẫu mặc suit trắng, khung cận, trước vách đá" },
+      { key: "suit-result-full", label: "Toàn thân", alt: "Kết quả Emage AI: người mẫu mặc suit trắng, toàn thân, trên nền đá" },
     ],
   },
   {
@@ -105,9 +105,9 @@ export const lookbooks = [
       { key: "mint-input-bg", label: "Phông nền", alt: "Ảnh phông nền: bậc đá bên bờ biển, trời u ám" },
     ],
     results: [
-      { key: "mint-result-full", label: "Toàn thân", alt: "Kết quả MUSE: người mẫu mặc suit thêu bạc hà, toàn thân, bên bờ biển" },
-      { key: "mint-result-angle", label: "Góc nghiêng", alt: "Kết quả MUSE: người mẫu mặc suit thêu bạc hà, góc nghiêng, bên bờ biển" },
-      { key: "mint-result-detail", label: "Chi tiết đính đá", alt: "Kết quả MUSE: cận mặt người mẫu và khăn, chi tiết đính đá trên áo" },
+      { key: "mint-result-full", label: "Toàn thân", alt: "Kết quả Emage AI: người mẫu mặc suit thêu bạc hà, toàn thân, bên bờ biển" },
+      { key: "mint-result-angle", label: "Góc nghiêng", alt: "Kết quả Emage AI: người mẫu mặc suit thêu bạc hà, góc nghiêng, bên bờ biển" },
+      { key: "mint-result-detail", label: "Chi tiết đính đá", alt: "Kết quả Emage AI: cận mặt người mẫu và khăn, chi tiết đính đá trên áo" },
     ],
   },
 ] as const;

@@ -1,6 +1,7 @@
 import Contact from "./Contact";
 import styles from "./Outro.module.css";
 import Asterisk from "./Asterisk";
+import { COMPANY, EMAGE } from "@/lib/company";
 
 const sitemap = [
   { label: "Dịch vụ", href: "#solutions" },
@@ -13,8 +14,18 @@ const sitemap = [
 const products = [
   { label: "ETStar", href: "/etstar" },
   { label: "EnterLMS", href: "/lms" },
-  { label: "MUSE Studio", href: "/fashion-studio" },
+  { label: EMAGE.name, href: EMAGE.url, title: `${EMAGE.name}: ${EMAGE.line}`, external: true },
 ];
+
+/** Legal lines from COMPANY; empty fields are skipped, nothing shows until legalName is set. */
+const legal = COMPANY.legalName
+  ? [
+      COMPANY.legalName,
+      COMPANY.taxCode && `Mã số doanh nghiệp: ${COMPANY.taxCode}${COMPANY.taxCodeIssued ? `, ${COMPANY.taxCodeIssued}` : ""}`,
+      COMPANY.address && `Địa chỉ: ${COMPANY.address}`,
+      COMPANY.representative && `Người đại diện: ${COMPANY.representative}`,
+    ].filter(Boolean)
+  : [];
 
 const connect = [
   { label: "Email", href: "mailto:info@entersight-tech.com" },
@@ -40,8 +51,14 @@ export default function Outro() {
           <div className={styles.col}>
             <span className={styles.colLabel}>Sản phẩm</span>
             {products.map((l) => (
-              <a key={l.href} href={l.href}>
+              <a
+                key={l.href}
+                href={l.href}
+                title={l.title}
+                {...(l.external ? { target: "_blank", rel: "noopener" } : {})}
+              >
                 {l.label}
+                {l.external ? " ↗" : ""}
               </a>
             ))}
           </div>
@@ -76,6 +93,14 @@ export default function Outro() {
           <Asterisk className={styles.ast} />
           <span>sight</span>
         </div>
+
+        {legal.length > 0 && (
+          <div className={`container ${styles.legal}`}>
+            {legal.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </div>
+        )}
 
         <div className={`container ${styles.base}`}>
           <span>© {new Date().getFullYear()} Entersight. All rights reserved.</span>
